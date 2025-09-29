@@ -1,14 +1,12 @@
-import React from "react";
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import Image from "next/image";
+import Link from "next/link";
 const GetRecentCategorieAndCourses = async () => {
   try {
     const response = await fetch(
@@ -47,28 +45,30 @@ export default async function Categories() {
             ) : (
               <div className="flex flex-row items-center gap-4 overflow-x-auto">
                 {category?.courses?.map((course: any) => (
-                  <Card
-                    key={course.id}
-                    className="mb-4 !p-0 min-w-[250px] w-[250px]"
-                  >
-                    <CardHeader className="!p-0">
-                      <Image
-                        src={course?.image || "/placeholder.png"}
-                        alt={course.title}
-                        width={400}
-                        height={200}
-                        className="rounded-t-lg object-cover h-48 w-full"
-                      />
-                    </CardHeader>
-                    <CardContent>
-                      <CardTitle className="text-lg font-semibold">
-                        {course.title}
-                      </CardTitle>
-                      <CardDescription className="text-sm text-gray-600">
-                        {course.description}
-                      </CardDescription>
-                    </CardContent>
-                  </Card>
+                  <Link href={`/courses/${course.id}`}>
+                    <Card
+                      key={course.id}
+                      className="mb-4 !px-0 min-w-[250px] w-[250px] hover:scale-105 transition-transform cursor-pointer"
+                    >
+                      <CardHeader className="!p-0">
+                        <Image
+                          src={course?.image || "/placeholder.png"}
+                          alt={course.title}
+                          width={400}
+                          height={200}
+                          className="rounded-t-lg object-cover h-48 w-full"
+                        />
+                      </CardHeader>
+                      <CardContent>
+                        <CardTitle className="text-lg font-semibold">
+                          {course.title}
+                        </CardTitle>
+                        <CardDescription className="text-sm text-gray-600">
+                          {course.description}
+                        </CardDescription>
+                      </CardContent>
+                    </Card>
+                  </Link>
                 ))}
               </div>
             )}
