@@ -45,7 +45,7 @@ export default async function Categories() {
             ) : (
               <div className="flex flex-row items-center gap-4 overflow-x-auto">
                 {category?.courses?.map((course: any) => (
-                  <Link href={`/courses/${course.id}`}>
+                  <Link key={course.id} href={`/courses/${course.id}`}>
                     <Card
                       key={course.id}
                       className="mb-4 !px-0 min-w-[250px] w-[250px] hover:scale-105 transition-transform cursor-pointer"
