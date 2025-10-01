@@ -6,9 +6,12 @@ import {
   CardDescription,
   CardContent,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import Enroll_Button from "@/components/Course/Enroll_Button";
+import { cookies } from "next/headers";
 
 const GetCourseDetails = async (course_id: string) => {
+  const accessToken = (await cookies()).get("accessToken")?.value;
+
   try {
     const res = await fetch(
       `${process.env?.NEXT_PUBLIC_API_URL}/courses/${course_id}`,
@@ -16,6 +19,7 @@ const GetCourseDetails = async (course_id: string) => {
         cache: "no-store",
         headers: {
           "Content-Type": "application/json",
+          Authorization: accessToken ? `Bearer ${accessToken}` : "",
         },
       }
     );
@@ -80,9 +84,10 @@ export default async function page({
           <div className="flex flex-row items-center mb-4 text-left">
             <p className="font-semibold">Price:</p> ${course.price}
           </div>
-          <Button className="w-full" size="lg">
-            Enroll
-          </Button>
+          <Enroll_Button
+            course_id={params?.course_id}
+            isEnrolled={course?.isEnrolled}
+          />
         </div>
       </div>
     </div>
