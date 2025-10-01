@@ -46,7 +46,7 @@ export default async function page({
   }
 
   return (
-    <div className="container p-4 lg:p-0 mx-auto py-10 max-w-5xl">
+    <div className="container p-4 mx-auto py-10 max-w-5xl">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Left: Image */}
         <div className="col-span-1 flex justify-center items-start">
