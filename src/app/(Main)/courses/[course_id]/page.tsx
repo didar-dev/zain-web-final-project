@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Card,
   CardHeader,
@@ -7,6 +7,7 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import Enroll_Button from "@/components/Course/Enroll_Button";
+import LessonList, { Lesson } from "@/components/LessonList";
 import { cookies } from "next/headers";
 
 const GetCourseDetails = async (course_id: string) => {
@@ -76,6 +77,8 @@ export default async function page({
                   </span>
                 </div>
               </div>
+              {/* Lessons List */}
+              <LessonList lessons={course?.lessons || []} />
             </CardContent>
           </Card>
         </div>
