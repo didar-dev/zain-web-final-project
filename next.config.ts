@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "example.com", // Replace with your image host
+        hostname: "*", // Replace with your image host
         port: "",
         pathname: "/**", // Optional: restrict to a specific path
       },

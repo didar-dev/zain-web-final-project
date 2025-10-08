@@ -10,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import DeleteCourseDialog from "@/components/DeleteCourseDialog";
 
 const GetCourses = async () => {
   const accessToken = (await cookies()).get("accessToken")?.value;
@@ -69,13 +70,14 @@ export default async function page() {
                 })}
               </TableCell>
               <TableCell>
-                <div>
+                <div className="flex flex-row items-center gap-4">
                   <Link
                     href={`/Admin/courses/edit/${course.id}`}
                     className="text-blue-500 hover:underline"
                   >
                     Edit
                   </Link>
+                  <DeleteCourseDialog id={course.id} />
                 </div>
               </TableCell>
             </TableRow>
